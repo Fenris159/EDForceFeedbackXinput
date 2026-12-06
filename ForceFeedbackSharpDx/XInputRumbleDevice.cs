@@ -215,6 +215,23 @@ namespace ForceFeedbackSharpDx
         }
 
         /// <summary>Plays multiple pulses of vibration. Each pulse: on for durationMs, off for PulseGapMs. Does not register as resumable; when it ends, any interrupted continuous effect will resume.</summary>
+        // Reassert active rumble while another application is using the controller.
+        private void MaintainVibration(ushort left, ushort right, int durationMs, int generation)
+        {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            int duration = Math.Min(durationMs, MaxDurationMs);
+            do
+            {
+                if (Volatile.Read(ref _currentRumbleGeneration) != generation)
+                    return;
+                _backend.SetVibration(left, right);
+                int remaining = duration - (int)clock.ElapsedMilliseconds;
+                if (remaining > 0)
+                    Thread.Sleep(Math.Min(20, remaining));
+            }
+            while (clock.ElapsedMilliseconds < duration);
+        }
+
         private void PlayRumblePulse(double leftMotor, double rightMotor, int durationMs, int pulseCount)
         {
             if (durationMs <= 0) durationMs = 250;
@@ -235,8 +252,7 @@ namespace ForceFeedbackSharpDx
                     for (int i = 0; i < pulseCount; i++)
                     {
                         if (Volatile.Read(ref _currentRumbleGeneration) != myGeneration) return;
-                        _backend.SetVibration(left, right);
-                        Thread.Sleep(Math.Min(durationMs, MaxDurationMs));
+                        MaintainVibration(left, right, durationMs, myGeneration);
                         if (Volatile.Read(ref _currentRumbleGeneration) != myGeneration) return;
                         _backend.SetVibration(0, 0);
                         if (i < pulseCount - 1)
@@ -286,8 +302,7 @@ namespace ForceFeedbackSharpDx
             {
                 try
                 {
-                    _backend.SetVibration(left, right);
-                    Thread.Sleep(Math.Min(durationMs, MaxDurationMs));
+                    MaintainVibration(left, right, durationMs, myGeneration);
                     if (Volatile.Read(ref _currentRumbleGeneration) == myGeneration)
                     {
                         if (!TryResumeNext())
