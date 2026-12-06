@@ -14,6 +14,7 @@ namespace Journals
     {
         private EliteAPI.EliteDangerousApi eliteAPI;
         private bool _disposed;
+        private BoostInputMonitor _boostMonitor;
         private ILogger logger;
 
         private readonly List<DeviceEvents> Devices = new List<DeviceEvents>();
@@ -114,6 +115,17 @@ namespace Journals
                 {
                     logger.LogError(ex, "EliteAPI could not start because a watched Elite Dangerous directory was not found.");
                     throw;
+                }
+            }
+            if (testApi == null && !string.IsNullOrWhiteSpace(settings?.BoostButton))
+            {
+                var journalDirectory = GetEliteDangerousJournalDirectory(settings.JournalDirectory);
+                if (journalDirectory != null)
+                {
+                    _boostMonitor = BoostInputMonitor.TryStart(
+                        settings.BoostButton, settings.BoostControllerIndex,
+                        Path.Combine(journalDirectory.FullName, "Status.json"),
+                        () => FindEffect("Boost"), logger);
                 }
             }
             return Task.CompletedTask;
@@ -436,7 +448,12 @@ namespace Journals
 
             foreach (var device in Devices)
             {
-                if (device.EventSettings.ContainsKey(eventKey))
+                if (eventKey == "Boost" && !device.EventSettings.ContainsKey(eventKey)
+                    && device.Device is XInputRumbleDevice)
+                {
+                    device.Device.PlayFileEffect("Boost.ffe", 1200, 0.8, 0.8);
+                }
+                else if (device.EventSettings.ContainsKey(eventKey))
                 {
                     var eventConfig = device.EventSettings[eventKey];
                     device.Device?.PlayFileEffect(eventConfig.ForceFile, eventConfig.Duration, eventConfig.LeftMotor, eventConfig.RightMotor, eventConfig.Pulse, eventConfig.PulseAmount);
@@ -448,6 +465,7 @@ namespace Journals
         public void Dispose()
         {
             if (_disposed) return;
+            _boostMonitor?.Dispose();
             foreach (var deviceEvents in Devices)
             {
                 try { deviceEvents.Device?.Dispose(); } catch { }

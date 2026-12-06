@@ -155,3 +155,9 @@ The `Event` field in each StatusEvents entry must match one of these keys exactl
 | Status.json Flags | Status.json → EmitChangedStatusFlags | `Status.Gear:True`, `Status.Shields:False`, `Status.Overheating:True` |
 | Status.json Gear token | Status.json → gearToken block | `Status.Gear:True` (when Gear token present) |
 | Journal (OnAll) | Journal → Events_AllEvent | `SupercruiseEntry`, `FSDJump`, `HullDamage`, etc. |
+
+## Optional boost button vibration
+
+Elite's status and journal do not confirm a normal engine boost. To approximate the effect, set `BoostButton` to an XInput button name such as `B` and optionally set `BoostControllerIndex` (0–3, defaults to 0) in settings.json. The option is disabled when the button is omitted. Choose the button configured for boost in Elite.
+
+The monitor triggers on button release while Elite is focused and its status indicates normal flight. It ignores button combinations. It cannot tell whether the game accepted the boost, and does not currently detect keyboard, joystick, or changed in-game bindings automatically. A configured `Boost` event overrides the default 1.2 second, 80% XInput rumble.
