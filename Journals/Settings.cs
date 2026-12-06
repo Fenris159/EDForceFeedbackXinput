@@ -7,6 +7,16 @@ namespace Journals
         public List<Device> Devices { get; set; }
 
         /// <summary>
+        /// Optional XInput button name for the boost vibration, for example "B".
+        /// Leave empty to disable input-based boost detection.
+        /// </summary>
+        public string BoostButton { get; set; }
+
+        /// <summary>Optional XInput slot for boost input. Defaults to 0.</summary>
+        public int BoostControllerIndex { get; set; }
+
+
+        /// <summary>
         /// Optional. Overrides the Elite Dangerous journal directory.
         /// Defaults to the Windows Saved Games folder for the current user.
         /// </summary>
