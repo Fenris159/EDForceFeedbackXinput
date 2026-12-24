@@ -1,5 +1,18 @@
 # EDForceFeedbackXinput
 
+> [!WARNING]
+> **This project is deprecated.** EDForceFeedbackXinput has been superseded by [EDUP - NHOE](https://github.com/Fenris159/EDUP-NHOE) (Native Haptics Odyssey Expanded), which is a far superior replacement. Please use that project.
+>
+> EDUP - NHOE restores Elite Dangerous's original controller vibration and adds haptics for Odyssey.
+> On Windows and Linux/Proton it works with gamepads, VR controllers, haptic seats and bass shakers.
+> Selected flight controls have experimental profiles. Check the [supported devices list](https://github.com/Fenris159/EDUP-NHOE#supported-devices) for your hardware.
+>
+> - Project: [https://github.com/Fenris159/EDUP-NHOE](https://github.com/Fenris159/EDUP-NHOE)
+> - Latest release: [https://github.com/Fenris159/EDUP-NHOE/releases/latest](https://github.com/Fenris159/EDUP-NHOE/releases/latest)
+> - Help or bug reports: [https://github.com/Fenris159/EDUP-NHOE/issues/new/choose](https://github.com/Fenris159/EDUP-NHOE/issues/new/choose)
+>
+> The rest of this README is kept for anyone still using this older version.
+
 [![CI](https://github.com/Fenris159/EDForceFeedbackXinput/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Fenris159/EDForceFeedbackXinput/actions/workflows/ci.yml)
 [![Build release](https://github.com/Fenris159/EDForceFeedbackXinput/actions/workflows/release.yml/badge.svg)](https://github.com/Fenris159/EDForceFeedbackXinput/actions/workflows/release.yml)
 [![Dependency Review](https://github.com/Fenris159/EDForceFeedbackXinput/actions/workflows/dependency-review.yml/badge.svg)](https://github.com/Fenris159/EDForceFeedbackXinput/actions/workflows/dependency-review.yml)
@@ -34,6 +47,8 @@ EDForceFeedbackXinput runs during an Elite Dangerous session (executable: `EDFor
 - [Saitek Cyborg 3D Force Stick](https://www.yumpu.com/en/document/view/38049421/cyborg-force-manualqxd-saitekcom)
 
 ## Installation
+
+For a new install, please use [EDUP - NHOE](https://github.com/Fenris159/EDUP-NHOE) and download its [latest release](https://github.com/Fenris159/EDUP-NHOE/releases/latest). The steps below are for this older project.
 
 1. Go to the [Releases](https://github.com/Fenris159/EDForceFeedbackXinput/releases) page on GitHub.
 2. Download the latest release:
